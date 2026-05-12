@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرضك | رفيقك اليومي للعبادة والسكينة</title>
+    
+    <!-- خطوط عربية وإنجليزية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Alexandria:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind والألوان -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Alexandria', 'sans-serif'],
+                        en: ['Space Grotesk', 'sans-serif'],
+                        quran: ['Amiri', 'serif'], // خط خاص للقرآن
+                    },
+                    colors: {
+                        midnight: '#071A21',
+                        emerald: '#0B3A36',
+                        gold: '#C5A880',
+                        navy: '#091522',
+                        beige: '#F5F1E7',
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'breathe': 'breathe 8s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        breathe: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.8' },
+                            '50%': { transform: 'scale(1.5)', opacity: '0.2' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(197, 168, 128, 0.2)' },
+                            '50%': { boxShadow: '0 0 40px rgba(197, 168, 128, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #0B3A36, #071A21 60%, #091522);
+            color: #F5F1E7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .islamic-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23C5A880" fill-opacity="0.03"><path d="M30 0l30 30-30 30L0 30z"/></g></g></svg>');
+            z-index: -1;
+            animation: moveBackground 100s linear infinite;
+        }
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(197, 168, 128, 0.3); border-radius: 10px; }
+        #tranquility-mode {
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0; pointer-events: none;
+        }
+        #tranquility-mode.active { opacity: 1; pointer-events: auto; }
+        
+        /* تأثير النبضة للمسبحة */
+        .tasbeeh-click-anim { animation: clickPulse 0.3s ease-out; }
+        @keyframes clickPulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col relative selection:bg-gold selection:text-midnight">
+
+    <div class="islamic-pattern"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald/20 blur-[120px] rounded-full pointer-events-none z-[-1]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center glass-panel mt-4 border-none bg-midnight/30">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <i class="fa-solid fa-moon text-gold text-2xl animate-pulse-glow rounded-full"></i>
+                <span class="text-2xl font-bold tracking-wider text-white">فَـرْضَـك</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm text-beige/80">
+                <a href="#prayer-times" class="hover:text-gold transition-colors">مواقيت الصلاة</a>
+                <a href="#quran" class="hover:text-gold transition-colors">القرآن الكريم</a>
+                <a href="#azkar" class="hover:text-gold transition-colors">الأذكار</a>
+                <a href="#journey" class="hover:text-gold transition-colors">رحلتي</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button class="bg-gold/10 text-gold border border-gold/30 px-6 py-2 rounded-full text-sm hover:bg-gold hover:text-midnight transition-all duration-300">
+                    تسجيل الدخول
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. قسم الصلاة والـ Hero -->
+    <section id="prayer-times" class="pt-32 pb-20 px-6 z-10 min-h-screen flex flex-col items-center justify-center">
+        <!-- العداد التنازلي الحقيقي -->
+        <div class="text-center gs-reveal mb-12">
+            <h2 class="text-emerald text-lg md:text-xl font-medium mb-4 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-mosque"></i> الصلاة القادمة: <span id="next-prayer-name" class="font-bold">جاري التحميل...</span>
+            </h2>
+            <div class="text-6xl md:text-[8rem] font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40 font-en mb-6 drop-shadow-2xl" dir="ltr">
+                -<span id="cd-hours">00</span>:<span id="cd-minutes">00</span>:<span id="cd-seconds" class="text-gold">00</span>
+            </div>
+            <p class="text-beige/70 mt-4 text-sm font-medium flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-dot text-gold"></i> بتوقيت القاهرة، مصر
+            </p>
+        </div>
+
+        <!-- أزرار الإجراءات (السكينة وحالتي النفسية) -->
+        <div class="flex flex-wrap justify-center gap-4 gs-reveal w-full max-w-4xl mb-16">
+            <button onclick="toggleTranquilityMode()" class="group relative px-8 py-4 bg-emerald/20 border border-emerald/50 rounded-2xl overflow-hidden hover:bg-emerald/30 transition-all duration-500 hover:scale-105 hover:shadow-[0_0_30px_rgba(11,58,54,0.6)] flex items-center gap-4">
+                <i class="fa-solid fa-leaf text-2xl text-emerald"></i>
+                <div class="text-right">
+                    <div class="text-white font-bold">أحتاج راحة</div>
+                    <div class="text-xs text-white/50">تأمل، تنفس، واستمع للقرآن</div>
+                </div>
+            </button>
+            <button href="#quran" onclick="document.getElementById('quran').scrollIntoView()" class="glass-panel px-8 py-4 rounded-2xl hover:bg-white/10 transition-all duration-300 flex items-center gap-4 group cursor-pointer">
+                <i class="fa-solid fa-heart-pulse text-2xl text-gold group-hover:animate-pulse"></i>
+                <div class="text-right">
+                    <div class="text-white font-bold">حالتي النفسية</div>
+                    <div class="text-xs text-white/50">آيات تناسب شعورك الآن</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- رحلة اليوم (Widgets) -->
+        <div class="max-w-7xl mx-auto w-full gs-reveal">
+            <h3 class="text-2xl text-white font-bold mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-compass text-gold"></i> رحلة اليوم
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="prayer-widgets">
+                <!-- يتم التوليد عبر JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. قسم القرآن الكريم (التجربة الروحانية) -->
+    <section id="quran" class="py-20 px-6 relative z-10 border-t border-white/5">
+        <div class="absolute right-0 top-20 w-96 h-96 bg-gold/5 blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-10 gs-reveal">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-2">القرآن الكريم</h2>
+                    <p class="text-beige/60">نور لقلبك، وشفاء لروحك بأسلوب قراءة عصري.</p>
+                </div>
+                <button class="text-gold text-sm hover:underline">عرض كل السور <i class="fa-solid fa-arrow-left ml-1"></i></button>
+            </div>
+
+            <!-- ميزة Mood Quran (الذكية) -->
+            <div class="glass-panel p-6 mb-10 gs-reveal flex flex-wrap items-center gap-4">
+                <span class="text-white/80 text-sm font-bold"><i class="fa-solid fa-wand-magic-sparkles text-gold ml-2"></i> كيف تشعر الآن؟</span>
+                <button class="px-4 py-2 rounded-full border border-white/10 hover:border-gold/50 hover:bg-gold/10 text-sm transition">حزين 😔</button>
+                <button class="px-4 py-2 rounded-full border border-white/10 hover:border-gold/50 hover:bg-gold/10 text-sm transition">متوتر 😰</button>
+                <button class="px-4 py-2 rounded-full border border-white/10 hover:border-gold/50 hover:bg-gold/10 text-sm transition">أبحث عن الطمأنينة 🤍</button>
+                <button class="px-4 py-2 rounded-full border border-white/10 hover:border-gold/50 hover:bg-gold/10 text-sm transition">أشعر بالامتنان ✨</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- بطاقة استكمال القراءة -->
+                <div class="glass-panel p-8 md:col-span-1 bg-gradient-to-br from-emerald/20 to-transparent border-emerald/30 group cursor-pointer relative overflow-hidden gs-reveal">
+                    <div class="absolute -left-10 -bottom-10 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-700">
+                        <i class="fa-solid fa-book-quran text-[150px]"></i>
+                    </div>
+                    <div class="text-gold text-sm mb-4"><i class="fa-solid fa-clock-rotate-left"></i> استكمال القراءة</div>
+                    <h3 class="text-3xl font-quran text-white mb-2">سورة الكهف</h3>
+                    <p class="text-white/60 text-sm mb-8">الآية 45 • الجزء 15</p>
+                    <button class="bg-white/10 text-white px-6 py-2 rounded-full text-sm group-hover:bg-gold group-hover:text-midnight transition">أكمل التلاوة</button>
+                </div>
+
+                <!-- قائمة سور مقترحة -->
+                <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 gs-reveal">
+                    <!-- سورة -->
+                    <div class="glass-panel p-5 flex items-center justify-between hover:bg-white/5 hover:border-gold/30 transition cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold font-en text-sm group-hover:bg-gold group-hover:text-midnight transition">1</div>
+                            <div>
+                                <h4 class="text-lg font-quran text-white">سورة الفاتحة</h4>
+                                <p class="text-xs text-white/40 font-en">Al-Fatihah</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-white/30 text-left">مكية<br>7 آيات</div>
+                    </div>
+                    <!-- سورة -->
+                    <div class="glass-panel p-5 flex items-center justify-between hover:bg-white/5 hover:border-gold/30 transition cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold font-en text-sm group-hover:bg-gold group-hover:text-midnight transition">36</div>
+                            <div>
+                                <h4 class="text-lg font-quran text-white">سورة يس</h4>
+                                <p class="text-xs text-white/40 font-en">Ya-Sin</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-white/30 text-left">مكية<br>83 آية</div>
+                    </div>
+                    <!-- سورة -->
+                    <div class="glass-panel p-5 flex items-center justify-between hover:bg-white/5 hover:border-gold/30 transition cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold font-en text-sm group-hover:bg-gold group-hover:text-midnight transition">55</div>
+                            <div>
+                                <h4 class="text-lg font-quran text-white">سورة الرحمن</h4>
+                                <p class="text-xs text-white/40 font-en">Ar-Rahman</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-white/30 text-left">مدنية<br>78 آية</div>
+                    </div>
+                    <!-- سورة -->
+                    <div class="glass-panel p-5 flex items-center justify-between hover:bg-white/5 hover:border-gold/30 transition cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold font-en text-sm group-hover:bg-gold group-hover:text-midnight transition">67</div>
+                            <div>
+                                <h4 class="text-lg font-quran text-white">سورة الملك</h4>
+                                <p class="text-xs text-white/40 font-en">Al-Mulk</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-white/30 text-left">مكية<br>30 آية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم الأذكار والمسبحة -->
+    <section id="azkar" class="py-20 px-6 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 gs-reveal">
+                <h2 class="text-4xl font-bold text-white mb-2">الأذكار والمسبحة</h2>
+                <p class="text-beige/60">"وَاذْكُر رَّبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَارِ"</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- بطاقات الأذكار -->
+                <div class="flex flex-col gap-4 gs-reveal">
+                    <div class="glass-panel p-6 flex items-center justify-between hover:bg-white/5 cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-transparent flex items-center justify-center text-gold text-xl">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl text-white font-bold">أذكار الصباح</h4>
+                                <p class="text-sm text-white/50">حصنك اليومي • 24 ذكر</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-white/30 group-hover:text-gold transition"></i>
+                    </div>
+                    <div class="glass-panel p-6 flex items-center justify-between hover:bg-white/5 cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-transparent flex items-center justify-center text-indigo-400 text-xl">
+                                <i class="fa-solid fa-moon"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl text-white font-bold">أذكار المساء</h4>
+                                <p class="text-sm text-white/50">سكينة ليلتك • 24 ذكر</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-white/30 group-hover:text-gold transition"></i>
+                    </div>
+                    <div class="glass-panel p-6 flex items-center justify-between hover:bg-white/5 cursor-pointer group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald/30 to-transparent flex items-center justify-center text-emerald-400 text-xl">
+                                <i class="fa-solid fa-bed"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl text-white font-bold">أذكار النوم</h4>
+                                <p class="text-sm text-white/50">راحة وطمأنينة • 12 ذكر</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-white/30 group-hover:text-gold transition"></i>
+                    </div>
+                </div>
+
+                <!-- المسبحة الذكية التفاعلية -->
+                <div class="glass-panel p-10 flex flex-col items-center justify-center text-center relative overflow-hidden gs-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald/10 to-transparent pointer-events-none"></div>
+                    <h3 class="text-2xl font-bold text-white mb-2 z-10">المسبحة الإلكترونية</h3>
+                    <p class="text-gold/80 text-sm mb-8 z-10" id="tasbeeh-word">سُبْحَانَ اللَّهِ</p>
+                    
+                    <!-- زر التسبيح -->
+                    <button onclick="incrementTasbeeh()" id="tasbeeh-btn" class="w-48 h-48 rounded-full border-4 border-gold/30 bg-gradient-to-b from-white/5 to-white/10 shadow-[0_0_50px_rgba(197,168,128,0.1)] flex items-center justify-center flex-col gap-2 hover:border-gold/60 hover:shadow-[0_0_50px_rgba(197,168,128,0.3)] transition-all relative z-10 focus:outline-none">
+                        <span class="text-5xl font-en font-bold text-white drop-shadow-md" id="tasbeeh-count">0</span>
+                        <span class="text-xs text-white/40">اضغط للتسبيح</span>
+                    </button>
+                    
+                    <div class="flex gap-4 mt-8 z-10">
+                        <button onclick="resetTasbeeh()" class="text-sm text-white/40 hover:text-red-400 transition flex items-center gap-2"><i class="fa-solid fa-rotate-right"></i> تصفير</button>
+                        <div class="w-px h-5 bg-white/20"></div>
+                        <button class="text-sm text-white/40 hover:text-gold transition flex items-center gap-2"><i class="fa-solid fa-list"></i> تغيير الذكر</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم رحلتي (لوحة التحكم الشخصية) -->
+    <section id="journey" class="py-20 px-6 relative z-10 border-t border-white/5 bg-midnight/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-12 gs-reveal">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-2">رحلتك الإيمانية</h2>
+                    <p class="text-beige/60">"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى"</p>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-gold to-yellow-600 p-1">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Muslim&backgroundColor=transparent" alt="User" class="w-full h-full rounded-full bg-midnight">
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 gs-reveal">
+                <div class="glass-panel p-5 text-center">
+                    <i class="fa-solid fa-fire text-orange-400 text-2xl mb-2"></i>
+                    <div class="text-3xl font-en font-bold text-white">12</div>
+                    <div class="text-xs text-white/50">يوم التزام متتالي</div>
+                </div>
+                <div class="glass-panel p-5 text-center">
+                    <i class="fa-solid fa-mosque text-emerald-400 text-2xl mb-2"></i>
+                    <div class="text-3xl font-en font-bold text-white">45</div>
+                    <div class="text-xs text-white/50">صلاة في وقتها (هذا الشهر)</div>
+                </div>
+                <div class="glass-panel p-5 text-center">
+                    <i class="fa-solid fa-book-open text-blue-400 text-2xl mb-2"></i>
+                    <div class="text-3xl font-en font-bold text-white">3.5</div>
+                    <div class="text-xs text-white/50">جزء قرآن مقروء</div>
+                </div>
+                <div class="glass-panel p-5 text-center">
+                    <i class="fa-solid fa-hand-holding-heart text-pink-400 text-2xl mb-2"></i>
+                    <div class="text-3xl font-en font-bold text-white">1,250</div>
+                    <div class="text-xs text-white/50">تسبيحة</div>
+                </div>
+            </div>
+
+            <!-- أهداف اليوم -->
+            <div class="glass-panel p-8 gs-reveal">
+                <h3 class="text-xl font-bold text-white mb-6">أهداف اليوم</h3>
+                <div class="flex flex-col gap-6">
+                    <!-- هدف 1 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-white"><i class="fa-regular fa-circle-check text-gold mr-2"></i> الصلوات الخمس</span>
+                            <span class="text-white/50 font-en">3/5</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 w-[60%] rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- هدف 2 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-white"><i class="fa-regular fa-circle text-white/20 mr-2"></i> الورد القرآني (صفحتين)</span>
+                            <span class="text-white/50 font-en">0/2</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-blue-600 to-blue-400 w-[0%] rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- هدف 3 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-white"><i class="fa-regular fa-circle-check text-gold mr-2"></i> أذكار الصباح</span>
+                            <span class="text-white/50 font-en">100%</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-gold to-yellow-400 w-full rounded-full shadow-[0_0_10px_rgba(197,168,128,0.5)]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المساعد الإسلامي الذكي (Floating) -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button class="w-14 h-14 bg-gradient-to-tr from-emerald to-midnight border border-gold/30 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(11,58,54,0.5)] hover:scale-110 transition-transform group">
+            <i class="fa-solid fa-sparkles text-gold text-xl group-hover:animate-spin"></i>
+        </button>
+        <div class="absolute bottom-16 right-0 w-64 glass-panel p-4 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity origin-bottom-right">
+            <p class="text-sm text-white mb-2 font-bold"><i class="fa-solid fa-robot text-gold"></i> مساعد "فرضك" الذكي</p>
+            <p class="text-xs text-white/70">اسأل عن تفسير، فتوى، أو خطة لحفظ القرآن.</p>
+            <div class="mt-2 text-[10px] text-red-300/80 bg-red-900/20 p-1.5 rounded">
+                تنبيه: قد يخطئ الذكاء الاصطناعي، يرجى العودة لأهل العلم.
+            </div>
+        </div>
+    </div>
+
+    <!-- ميزة "السكينة" Overlay -->
+    <div id="tranquility-mode" class="fixed inset-0 z-50 bg-[#021013] flex flex-col items-center justify-center">
+        <button onclick="toggleTranquilityMode()" class="absolute top-8 right-8 text-white/50 hover:text-white text-2xl z-50">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-5 mix-blend-screen"></div>
+        <div class="relative flex flex-col items-center">
+            <div class="w-64 h-64 rounded-full border-2 border-emerald/30 absolute animate-breathe"></div>
+            <div class="w-64 h-64 rounded-full bg-gradient-to-tr from-emerald/10 to-transparent absolute animate-breathe" style="animation-delay: 1s;"></div>
+            <div class="z-10 text-center mt-32">
+                <h2 id="breathe-text" class="text-4xl font-bold text-white mb-8 tracking-widest transition-opacity duration-1000">شهيق...</h2>
+                <p class="text-gold/70 text-lg mb-12 font-quran text-2xl">"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer بسيط -->
+    <footer class="py-8 text-center text-white/30 text-sm z-10 bg-midnight/80 border-t border-white/5">
+        صُنع بحب لخدمة الإسلام والمسلمين | فَـرْضَـك &copy; 2024
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- جافاسكربت للتفاعلات، المواقيت، المسبحة -->
+    <script>
+        // تفعيل GSAP ScrollTrigger للأنيميشن عند التمرير
+        gsap.registerPlugin(ScrollTrigger);
+        window.addEventListener("load", () => {
+            gsap.utils.toArray('.gs-reveal').forEach(function(elem) {
+                gsap.fromTo(elem, 
+                    { y: 50, opacity: 0, filter: "blur(5px)" }, 
+                    {
+                        y: 0, opacity: 1, filter: "blur(0px)", duration: 1, ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 85%",
+                        }
+                    }
+                );
+            });
+            
+            // تغيير لون النافبار عند التمرير
+            window.addEventListener("scroll", () => {
+                const nav = document.getElementById("navbar");
+                if(window.scrollY > 50) {
+                    nav.classList.add("bg-midnight/90", "backdrop-blur-xl");
+                    nav.classList.remove("mt-4", "bg-midnight/30");
+                } else {
+                    nav.classList.remove("bg-midnight/90", "backdrop-blur-xl");
+                    nav.classList.add("mt-4", "bg-midnight/30");
+                }
+            });
+        });
+
+        // ----------------- مواقيت الصلاة (القاهرة) -----------------
+        const API_URL = "https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5";
+        const prayerNames = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+        let timingsData = {};
+
+        async function fetchPrayerTimes() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                timingsData = data.data.timings;
+                updatePrayerUI();
+                setInterval(updatePrayerUI, 1000);
+            } catch (error) {
+                document.getElementById('next-prayer-name').innerText = "تعذر جلب المواقيت";
+            }
+        }
+
+        function updatePrayerUI() {
+            const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Africa/Cairo"}));
+            let nextPrayer = null;
+            let nextPrayerTimeDate = null;
+            let minDiff = Infinity;
+            const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+            let widgetsHTML = "";
+
+            prayers.forEach((key) => {
+                const timeStr = timingsData[key];
+                const [hours, minutes] = timeStr.split(':');
+                let prayerDate = new Date(now);
+                prayerDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+
+                let isPassed = now > prayerDate;
+                
+                if (isPassed && key === 'Isha' && !nextPrayer) {
+                    prayerDate.setDate(prayerDate.getDate() + 1);
+                    prayerDate.setHours(parseInt(timingsData.Fajr.split(':')[0]), parseInt(timingsData.Fajr.split(':')[1]));
+                    nextPrayer = 'Fajr';
+                    nextPrayerTimeDate = prayerDate;
+                } else if (!isPassed && prayerDate - now < minDiff) {
+                    minDiff = prayerDate - now;
+                    nextPrayer = key;
+                    nextPrayerTimeDate = prayerDate;
+                }
+
+                let displayHours = parseInt(hours) % 12 || 12;
+                let amPm = parseInt(hours) >= 12 ? 'م' : 'ص';
+                let displayTime = `${displayHours.toString().padStart(2, '0')}:${minutes} ${amPm}`;
+
+                if(nextPrayer === key && !isPassed) {
+                    widgetsHTML += `<div class="glass-panel p-4 text-center bg-white/10 border-gold shadow-[0_0_15px_rgba(197,168,128,0.2)] transform scale-105"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div><div class="text-sm text-gold mb-2 font-bold">${prayerNames[key]}</div><div class="text-xl font-bold font-en text-white animate-pulse">${displayTime}</div></div>`;
+                } else if (isPassed) {
+                    widgetsHTML += `<div class="glass-panel p-4 text-center border-gold/40 relative overflow-hidden opacity-60"><div class="absolute inset-0 bg-emerald/10"></div><i class="fa-solid fa-check-circle text-emerald absolute top-2 right-2 text-xs"></i><div class="text-sm text-white/60 mb-2">${prayerNames[key]}</div><div class="text-xl font-bold font-en text-white">${displayTime}</div></div>`;
+                } else {
+                    widgetsHTML += `<div class="glass-panel p-4 text-center opacity-50 hover:opacity-100 transition"><div class="text-sm text-white/60 mb-2">${prayerNames[key]}</div><div class="text-xl font-bold font-en text-white">${displayTime}</div></div>`;
+                }
+            });
+
+            document.getElementById('prayer-widgets').innerHTML = widgetsHTML;
+
+            if (nextPrayerTimeDate) {
+                document.getElementById('next-prayer-name').innerText = prayerNames[nextPrayer];
+                const diff = nextPrayerTimeDate - now;
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / 1000 / 60) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('cd-hours').innerText = h.toString().padStart(2, '0');
+                document.getElementById('cd-minutes').innerText = m.toString().padStart(2, '0');
+                document.getElementById('cd-seconds').innerText = s.toString().padStart(2, '0');
+            }
+        }
+        fetchPrayerTimes();
+
+        // ----------------- المسبحة الذكية -----------------
+        let tasbeehCount = 0;
+        function incrementTasbeeh() {
+            tasbeehCount++;
+            const countEl = document.getElementById('tasbeeh-count');
+            const btnEl = document.getElementById('tasbeeh-btn');
+            
+            countEl.innerText = tasbeehCount;
+            
+            // إضافة أنيميشن النبض
+            btnEl.classList.remove('tasbeeh-click-anim');
+            void btnEl.offsetWidth; // Trigger reflow
+            btnEl.classList.add('tasbeeh-click-anim');
+            
+            // اهتزاز خفيف للهاتف إن كان مدعوماً
+            if (navigator.vibrate) navigator.vibrate(50);
+            
+            // تغيير الذكر كل 33 تسبيحة (محاكاة)
+            if(tasbeehCount === 33) document.getElementById('tasbeeh-word').innerText = "الْحَمْدُ لِلَّهِ";
+            if(tasbeehCount === 66) document.getElementById('tasbeeh-word').innerText = "اللَّهُ أَكْبَرُ";
+            if(tasbeehCount === 99) document.getElementById('tasbeeh-word').innerText = "لَا إِلَهَ إِلَّا اللَّهُ";
+        }
+
+        function resetTasbeeh() {
+            tasbeehCount = 0;
+            document.getElementById('tasbeeh-count').innerText = "0";
+            document.getElementById('tasbeeh-word').innerText = "سُبْحَانَ اللَّهِ";
+        }
+
+        // ----------------- وضع السكينة -----------------
+        let breatheInterval;
+        function toggleTranquilityMode() {
+            const mode = document.getElementById('tranquility-mode');
+            const text = document.getElementById('breathe-text');
+            if(mode.classList.contains('active')) {
+                mode.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                clearInterval(breatheInterval);
+            } else {
+                mode.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                let isInhale = true;
+                breatheInterval = setInterval(() => {
+                    text.style.opacity = 0;
+                    setTimeout(() => {
+                        isInhale = !isInhale;
+                        text.innerText = isInhale ? "شهيق..." : "زفير...";
+                        text.style.opacity = 1;
+                    }, 1000);
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
